@@ -1,0 +1,17 @@
+## gitignore file for React Native project
+# React Native
+node_modules/
+android/
+ios/
+build/
+dist/
+*.log
+*.tmp
+*.swp
+*.swo
+*.DS_Store
+*.env
+*.env.local
+*.env.development
+*.env.test
+*.env.production
