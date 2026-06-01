@@ -16,9 +16,7 @@ import IconButton from "../components/IconButton";
 import Colors from "../constants/Colors";
 import { useTheme } from "../store/context/theme-context";
 //import { addFavoriteMeal, removeFavoriteMeal } from "../util/http";
-
-// React Context API
-import { FavoriteContext } from "../store/context/favorite-context";
+import useFavoritesStore from "../store/favorite-store";
 
 // Redux Toolkit
 //import { useDispatch, useSelector } from "react-redux";
@@ -38,9 +36,11 @@ function MealsDetailsScreen({ route, navigation }) {
   const slideAnim = useRef(new Animated.Value(50)).current;
   const scaleAnim = useRef(new Animated.Value(0.9)).current;
 
-  // React Context API
-  const favoriteCtx = React.useContext(FavoriteContext);
-  const mealIsFavorite = favoriteCtx.isFavorite(mealId);
+  const { addFavorite, removeFavorite, mealIsFavorite } = useFavoritesStore((state) => ({
+    addFavorite: state.addFavorite,
+    removeFavorite: state.removeFavorite,
+    mealIsFavorite: state.ids.includes(mealId),
+  }));
 
   // Redux Toolkit
   //const dispatch = useDispatch();
@@ -69,8 +69,7 @@ function MealsDetailsScreen({ route, navigation }) {
 
   function changeFavoriteStatusHandler() {
     if (mealIsFavorite) {
-      // React Context API
-      favoriteCtx.removeFavorite(mealId);
+      removeFavorite(mealId);
 
       // Redux Toolkit
       //dispatch(removeFavorite({ id: mealId }));
@@ -78,8 +77,7 @@ function MealsDetailsScreen({ route, navigation }) {
       // Firebase removal
       //await removeFavoriteMeal(mealId);
     } else {
-      // React Context API
-      favoriteCtx.addFavorite(mealId);
+      addFavorite(mealId);
 
       // Redux Toolkit
       //dispatch(addFavorite({ id: mealId }));

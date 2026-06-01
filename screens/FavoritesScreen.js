@@ -1,12 +1,9 @@
-import { useContext } from "react";
 import { MEALS } from "../data/dummy-data";
 import MealsList from "../components/MealsList/MealsList";
 import { StyleSheet, View, Text } from "react-native";
 import MealItem from "../components/MealsList/MealItem";
 import { useTheme } from "../store/context/theme-context";
-
-// React Context API
-import { FavoriteContext } from "../store/context/favorite-context";
+import useFavoritesStore from "../store/favorite-store";
 
 // Redux Toolkit
 //import { useSelector } from "react-redux";
@@ -14,9 +11,7 @@ import { FavoriteContext } from "../store/context/favorite-context";
 const FavoritesScreen = ({ navigation }) => {
   const { theme } = useTheme();
 
-  // React Context API
-  const favoriteCtx = useContext(FavoriteContext);
-  const favoritesIds = favoriteCtx.ids;
+  const favoritesIds = useFavoritesStore((state) => state.ids);
 
   // Redux Toolkit
   //const favoritesIds = useSelector((state) => state.favorites.ids);
