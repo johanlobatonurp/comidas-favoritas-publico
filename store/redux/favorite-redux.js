@@ -27,3 +27,5 @@ export const store = configureStore({
 
 export const { addFavorite, removeFavorite, isFavorite } =
   favoriteSlice.actions;
+
+  

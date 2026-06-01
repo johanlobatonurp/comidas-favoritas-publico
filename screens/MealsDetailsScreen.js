@@ -18,14 +18,9 @@ import { useTheme } from "../store/context/theme-context";
 //import { addFavoriteMeal, removeFavoriteMeal } from "../util/http";
 
 // React Context API
-import { FavoriteContext } from "../store/context/favorite-context";
+// Zustand
+import useFavoritesStore from "../store/useFavoritesStore";
 
-// Redux Toolkit
-//import { useDispatch, useSelector } from "react-redux";
-//import {
-//  addFavorite,
-//  removeFavorite,
-//} from "../store/redux/favorite-redux";
 
 const { width } = Dimensions.get("window");
 
@@ -38,9 +33,10 @@ function MealsDetailsScreen({ route, navigation }) {
   const slideAnim = useRef(new Animated.Value(50)).current;
   const scaleAnim = useRef(new Animated.Value(0.9)).current;
 
-  // React Context API
-  const favoriteCtx = React.useContext(FavoriteContext);
-  const mealIsFavorite = favoriteCtx.isFavorite(mealId);
+// Zustand
+const mealIsFavorite = useFavoritesStore((state) => state.ids.includes(mealId));
+const addFavorite = useFavoritesStore((state) => state.addFavorite);
+const removeFavorite = useFavoritesStore((state) => state.removeFavorite);
 
   // Redux Toolkit
   //const dispatch = useDispatch();
@@ -67,27 +63,13 @@ function MealsDetailsScreen({ route, navigation }) {
     ]).start();
   }, []);
 
-  function changeFavoriteStatusHandler() {
-    if (mealIsFavorite) {
-      // React Context API
-      favoriteCtx.removeFavorite(mealId);
-
-      // Redux Toolkit
-      //dispatch(removeFavorite({ id: mealId }));
-
-      // Firebase removal
-      //await removeFavoriteMeal(mealId);
-    } else {
-      // React Context API
-      favoriteCtx.addFavorite(mealId);
-
-      // Redux Toolkit
-      //dispatch(addFavorite({ id: mealId }));
-
-      // Firebase addition
-      //await addFavoriteMeal(selectedMeal);
-    }
+function changeFavoriteStatusHandler() {
+  if (mealIsFavorite) {
+    removeFavorite(mealId);
+  } else {
+    addFavorite(mealId);
   }
+}
 
   useLayoutEffect(() => {
     navigation.setOptions({
